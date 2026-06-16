@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telecom Customer Churn Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#cbd5e1;
+    font-size:16px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+input,
+select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,0.2);
+}
+
+.predict-btn{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.predict-btn:hover{
+    background:#1d4ed8;
+}
+
+.result-box{
+    margin-top:30px;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+    font-size:24px;
+    font-weight:700;
+}
+
+.churn{
+    background:#fee2e2;
+    color:#dc2626;
+    border:2px solid #fca5a5;
+}
+
+.no-churn{
+    background:#dcfce7;
+    color:#15803d;
+    border:2px solid #86efac;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:28px;
+    }
+
+    body{
+        padding:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📊 Telecom Customer Churn Prediction</h1>
+        <p>Machine Learning Powered Customer Retention Analytics System</p>
+    </div>
+
+    <div class="card">
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Senior Citizen</label>
+                    <select name="SeniorCitizen">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Partner</label>
+                    <select name="Partner">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Dependents</label>
+                    <select name="Dependents">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tenure (Months)</label>
+                    <input type="number" name="tenure" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Online Security</label>
+                    <select name="OnlineSecurity">
+                        <option value="0">No</option>
+                        <option value="1">No Internet Service</option>
+                        <option value="2">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Online Backup</label>
+                    <select name="OnlineBackup">
+                        <option value="0">No</option>
+                        <option value="1">No Internet Service</option>
+                        <option value="2">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Device Protection</label>
+                    <select name="DeviceProtection">
+                        <option value="0">No</option>
+                        <option value="1">No Internet Service</option>
+                        <option value="2">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tech Support</label>
+                    <select name="TechSupport">
+                        <option value="0">No</option>
+                        <option value="1">No Internet Service</option>
+                        <option value="2">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Contract Type</label>
+                    <select name="Contract">
+                        <option value="0">Month-to-Month</option>
+                        <option value="1">One Year</option>
+                        <option value="2">Two Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Paperless Billing</label>
+                    <select name="PaperlessBilling">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select name="PaymentMethod">
+                        <option value="0">Bank Transfer</option>
+                        <option value="1">Credit Card</option>
+                        <option value="2">Electronic Check</option>
+                        <option value="3">Mailed Check</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Charges ($)</label>
+                    <input type="number" step="0.01" name="MonthlyCharges" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Charges ($)</label>
+                    <input type="number" step="0.01" name="TotalCharges" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict Customer Churn
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+            {% if prediction == "Customer Will Churn" %}
+                <div class="result-box churn">
+                    ⚠️ {{ prediction }}
+                </div>
+            {% else %}
+                <div class="result-box no-churn">
+                    ✅ {{ prediction }}
+                </div>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        Customer Churn Prediction using XGBoost Machine Learning Model
+    </div>
+
+</div>
+
+</body>
+</html>
